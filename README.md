@@ -1,6 +1,6 @@
 # E-Commerce Sales Analysis (SQL + Python)
 
-An end-to-end data analytics project on the Olist Brazilian E-Commerce dataset. Raw CSVs are loaded into a MySQL database, then analyzed using SQL and visualized in Python to answer real business questions around sales, customer behavior, and revenue trends.
+An end-to-end data analytics project on the E-Commerce dataset. Raw CSVs are loaded into a MySQL database, then analyzed using SQL and visualized in Python to answer real business questions around sales, customer behavior, and revenue trends.
 
 ## Overview
 
@@ -8,7 +8,7 @@ This project simulates a common data analyst workflow: take messy, multi-table r
 
 ## Dataset
 
-[Brazilian E-Commerce Public Dataset by Olist](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce), sourced from Kaggle. It includes ~100k orders from 2016-2018 across customers, orders, order items, payments, products, sellers, and geolocation.
+The dataset is sourced from Kaggle. It includes ~100k orders from 2016-2018 across customers, orders, order items, payments, products, sellers, and geolocation.
 
 ## Tech Stack
 
@@ -19,10 +19,10 @@ This project simulates a common data analyst workflow: take messy, multi-table r
 
 ## Project Workflow
 
-1. **Load data into MySQL** (`csv_to_sql.ipynb`)
+1. **Load data into MySQL** (`01_load_data.ipynb`)
    Reads all 7 CSV files, dynamically infers column data types, creates tables, and inserts the data into a MySQL database.
 
-2. **Analyze with SQL + Python** (`analysis.ipynb`)
+2. **Analyze with SQL + Python** (`02_analysis.ipynb`)
    Runs 15 SQL queries directly from Python, pulls the results into pandas DataFrames, and visualizes key findings.
 
 ## Business Questions Answered
