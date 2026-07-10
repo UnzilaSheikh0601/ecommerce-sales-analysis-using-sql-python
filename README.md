@@ -1,6 +1,6 @@
 # E-Commerce Sales Analysis (SQL + Python)
 
-An end-to-end data analytics project on the E-Commerce dataset. Raw CSVs are loaded into a MySQL database, then analyzed using SQL and visualized in Python to answer real business questions around sales, customer behavior, and revenue trends.
+An end-to-end data analytics project on the Olist Brazilian E-Commerce dataset. Raw CSVs are loaded into a MySQL database, then analyzed using SQL and visualized in Python to answer real business questions around sales, customer behavior, and revenue trends.
 
 ## Overview
 
@@ -8,7 +8,7 @@ This project simulates a common data analyst workflow: take messy, multi-table r
 
 ## Dataset
 
-The dataset is sourced from Kaggle [https://www.kaggle.com/datasets/sangamsharmait/ecommerce-orders-data-analysis]. It includes ~100k orders from 2016-2018 across customers, orders, order items, payments, products, sellers, and geolocation.
+[Brazilian E-Commerce Public Dataset by Olist](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce), sourced from Kaggle. It includes ~100k orders from 2016-2018 across customers, orders, order items, payments, products, sellers, and geolocation.
 
 ## Tech Stack
 
@@ -24,6 +24,14 @@ The dataset is sourced from Kaggle [https://www.kaggle.com/datasets/sangamsharma
 
 2. **Analyze with SQL + Python** (`02_analysis.ipynb`)
    Runs 15 SQL queries directly from Python, pulls the results into pandas DataFrames, and visualizes key findings.
+
+## Key Findings
+
+- **Top 10 product categories drove 79.78% of total revenue**, showing heavy concentration around a small set of categories.
+- **Sales grew ~20% year-over-year from 2017 to 2018** (2016 was excluded from this comparison since it only captures a partial launch period, not a full year, which distorts growth calculations).
+- **Only 2.3% of customers made a repeat purchase within 6 months** of their first order, a low retention rate typical of marketplace platforms with limited seller loyalty.
+- Found a **weak negative correlation (-0.11)** between product price and purchase frequency.
+- **49.4% of orders were paid using installment plans** (more than one installment).
 
 ## Business Questions Answered
 
@@ -53,36 +61,24 @@ The dataset is sourced from Kaggle [https://www.kaggle.com/datasets/sangamsharma
 - Multi-table joins across 5+ tables
 - Window functions (`RANK`, `DENSE_RANK`, `LAG`, moving averages)
 - CTEs for multi-step logic (retention analysis)
-- Aggregate functions and subqueries
+- Debugging real data issues (e.g., using `customer_unique_id` instead of `customer_id` to correctly identify repeat customers)
 - Data cleaning and dynamic schema generation in Python
 - Data visualization with Matplotlib and Seaborn
 
 ## How to Run
 
 1. Clone the repo and install dependencies:
-   ```bash
-   pip install pandas numpy matplotlib seaborn mysql-connector-python
-   ```
+```bash
+   pip install pandas numpy matplotlib seaborn mysql-connector-python python-dotenv
+```
 
 2. Create a MySQL database named `ecommerce` and download the dataset CSVs from Kaggle into a local folder.
 
-3. Set your database credentials as environment variables instead of hardcoding them:
-   ```bash
-   export DB_HOST=localhost
-   export DB_USER=root
-   export DB_PASSWORD=your_password
-   export DB_NAME=ecommerce
-   ```
-   And in the notebooks, connect using:
-   ```python
-   import os
-   db = mysql.connector.connect(
-       host=os.environ['DB_HOST'],
-       user=os.environ['DB_USER'],
-       password=os.environ['DB_PASSWORD'],
-       database=os.environ['DB_NAME']
-   )
-   ```
+3. Create a `.env` file in the project folder with your credentials:
+- DB_HOST=localhost
+- DB_USER=root
+- DB_PASSWORD=your_password
+- DB_NAME=ecommerce
 
 4. Update the `folder_path` in `01_load_data.ipynb` to point to your local CSV folder, then run it to populate the database.
 
@@ -98,4 +94,4 @@ The dataset is sourced from Kaggle [https://www.kaggle.com/datasets/sangamsharma
 ## Notes
 
 - This project uses direct SQL queries via Python rather than an ORM, to keep the SQL logic visible and reviewable.
-- Database credentials should always be stored as environment variables, never hardcoded, before pushing to a public repo.
+- Database credentials are stored using environment variables (`.env`, excluded via `.gitignore`), never hardcoded.
