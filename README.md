@@ -75,10 +75,10 @@ This project simulates a common data analyst workflow: take messy, multi-table r
 2. Create a MySQL database named `ecommerce` and download the dataset CSVs from Kaggle into a local folder.
 
 3. Create a `.env` file in the project folder with your credentials:
-DB_HOST=localhost
-DB_USER=root
-DB_PASSWORD=your_password
-DB_NAME=ecommerce
+- DB_HOST=localhost
+- DB_USER=root
+- DB_PASSWORD=your_password
+- DB_NAME=ecommerce
 
 4. Update the `folder_path` in `01_load_data.ipynb` to point to your local CSV folder, then run it to populate the database.
 
