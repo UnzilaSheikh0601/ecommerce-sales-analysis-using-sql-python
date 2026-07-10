@@ -8,7 +8,7 @@ This project simulates a common data analyst workflow: take messy, multi-table r
 
 ## Dataset
 
-The dataset is sourced from Kaggle. It includes ~100k orders from 2016-2018 across customers, orders, order items, payments, products, sellers, and geolocation.
+The dataset is sourced from Kaggle [https://www.kaggle.com/datasets/sangamsharmait/ecommerce-orders-data-analysis]. It includes ~100k orders from 2016-2018 across customers, orders, order items, payments, products, sellers, and geolocation.
 
 ## Tech Stack
 
